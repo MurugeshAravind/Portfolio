@@ -1354,10 +1354,6 @@ a.cert-row:hover .cert-name {
   color: var(--ink);
 }
 
-.citation-confidence {
-  font-size: 0.68rem;
-  color: var(--muted);
-}
 
 .citation-drawer-details {
   background: var(--paper);

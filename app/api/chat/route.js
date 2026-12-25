@@ -10,7 +10,7 @@
  * 6. Server-Sent Events (SSE) streaming with citations payload.
  */
 
-import { defaultEngine } from "../../../lib/rag/retrieval.js";
+import { buildRetrievalQuery, defaultEngine } from "../../../lib/rag/retrieval.js";
 import {
   classifyIntent,
   buildGroundedSystemPrompt,
@@ -88,7 +88,12 @@ export async function POST(request) {
     // 2. Body Parsing & Validation
     const body = await request.json().catch(() => ({}));
     const message = typeof body.message === "string" ? body.message.trim() : "";
-    const history = Array.isArray(body.history) ? body.history : [];
+    // Normalize untrusted history once: keep only the last 8 valid turns and
+    // cap each item so malformed or oversized history cannot reach retrieval
+    // or the model request.
+    const history = (Array.isArray(body.history) ? body.history.slice(-8) : [])
+      .filter((h) => (h?.role === "user" || h?.role === "assistant") && typeof h.content === "string")
+      .map((h) => ({ role: h.role, content: h.content.slice(0, 1000) }));
 
     if (!message) {
       return new Response(
@@ -168,7 +173,8 @@ export async function POST(request) {
     }
 
     // 4. Hybrid Retrieval (BM25 + Cosine with RRF)
-    const searchResult = defaultEngine.search(message, { topK: 3 });
+    const retrievalQuery = buildRetrievalQuery(message, history);
+    const searchResult = defaultEngine.search(retrievalQuery, { topK: 3 });
 
     // Case C: Off-Topic / Out of Scope -> Deflect with 0 token waste
     if (!searchResult.isRelevant) {
@@ -198,12 +204,13 @@ export async function POST(request) {
     }
 
     // 5. Build Context and Citations Payload
-    const citations = searchResult.chunks.map(({ chunk, rrfScore }) => ({
+    // RRF is a ranking score, not a probability. Do not present it as a
+    // confidence percentage; citations should show evidence, not fake certainty.
+    const citations = searchResult.chunks.map(({ chunk }) => ({
       id: chunk.id,
       title: chunk.title,
       sourceUrl: chunk.sourceUrl,
-      verifiedMetrics: chunk.verifiedMetrics || [],
-      confidence: Math.round(rrfScore * 3000) / 100 // representative confidence score
+      verifiedMetrics: chunk.verifiedMetrics || []
     }));
 
     const formattedContext = defaultEngine.formatContextForPrompt(searchResult.chunks);
@@ -216,9 +223,7 @@ export async function POST(request) {
       try {
         const deepseekMessages = [
           { role: "system", content: systemPrompt },
-          ...history
-            .filter((h) => h.role === "user" || h.role === "assistant")
-            .slice(-4), // keep last 2 conversation turns for token budget
+          ...history.slice(-4), // keep last 2 conversation turns for token budget
           { role: "user", content: message }
         ];
 
