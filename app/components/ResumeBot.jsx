@@ -418,11 +418,6 @@ export default function ResumeBot() {
                               className="citation-chip"
                             >
                               <span>{cite.title}</span>
-                              {cite.confidence && (
-                                <span className="citation-confidence">
-                                  {cite.confidence}%
-                                </span>
-                              )}
                             </button>
 
                             {/* Dropdown details of the citation */}

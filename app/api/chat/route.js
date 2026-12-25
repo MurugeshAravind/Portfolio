@@ -10,7 +10,7 @@
  * 6. Server-Sent Events (SSE) streaming with citations payload.
  */
 
-import { defaultEngine } from "../../../lib/rag/retrieval.js";
+import { buildRetrievalQuery, defaultEngine } from "../../../lib/rag/retrieval.js";
 import {
   classifyIntent,
   buildGroundedSystemPrompt,
@@ -168,7 +168,8 @@ export async function POST(request) {
     }
 
     // 4. Hybrid Retrieval (BM25 + Cosine with RRF)
-    const searchResult = defaultEngine.search(message, { topK: 3 });
+    const retrievalQuery = buildRetrievalQuery(message, history);
+    const searchResult = defaultEngine.search(retrievalQuery, { topK: 3 });
 
     // Case C: Off-Topic / Out of Scope -> Deflect with 0 token waste
     if (!searchResult.isRelevant) {
@@ -198,12 +199,13 @@ export async function POST(request) {
     }
 
     // 5. Build Context and Citations Payload
-    const citations = searchResult.chunks.map(({ chunk, rrfScore }) => ({
+    // RRF is a ranking score, not a probability. Do not present it as a
+    // confidence percentage; citations should show evidence, not fake certainty.
+    const citations = searchResult.chunks.map(({ chunk }) => ({
       id: chunk.id,
       title: chunk.title,
       sourceUrl: chunk.sourceUrl,
-      verifiedMetrics: chunk.verifiedMetrics || [],
-      confidence: Math.round(rrfScore * 3000) / 100 // representative confidence score
+      verifiedMetrics: chunk.verifiedMetrics || []
     }));
 
     const formattedContext = defaultEngine.formatContextForPrompt(searchResult.chunks);
@@ -217,8 +219,9 @@ export async function POST(request) {
         const deepseekMessages = [
           { role: "system", content: systemPrompt },
           ...history
-            .filter((h) => h.role === "user" || h.role === "assistant")
-            .slice(-4), // keep last 2 conversation turns for token budget
+            .filter((h) => (h.role === "user" || h.role === "assistant") && typeof h.content === "string")
+            .slice(-4) // keep last 2 conversation turns for token budget
+            .map((h) => ({ role: h.role, content: h.content.slice(0, 1000) })),
           { role: "user", content: message }
         ];
 
