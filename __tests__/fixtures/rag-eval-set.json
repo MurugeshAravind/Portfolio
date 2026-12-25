@@ -249,7 +249,7 @@
       ],
       "must_include": [
         "lead",
-        "review standards"
+        "architecture"
       ],
       "must_not_include": [],
       "expected_behavior": "answer"

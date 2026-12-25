@@ -23,7 +23,7 @@ export const caseStudy = {
     text: "Recognised with the 'Doing The Right Thing' award for delivery quality on the OAO platform.",
     attribution: "Cognizant, 2025",
   },
-  note: "I brought Cursor and GitHub Copilot into the team's workflow, which improved sprint velocity and review turnaround, and set the code review standards and mentoring practice for the frontend group.",
+  note: "I use Claude Code in my delivery workflow for planning, implementation, debugging, and tests, and I review its output before it reaches the codebase.",
 };
 
 export const migration = {
