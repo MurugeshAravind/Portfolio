@@ -30,9 +30,50 @@ describe("Portfolio RAG evaluation set", () => {
   });
 
   it("refuses salary questions instead of matching only Murugesh's name", () => {
-    const result = defaultEngine.search("What is Murugesh's salary expectation?", { topK: 3 });
-    expect(result.isRelevant).toBe(false);
-    expect(result.chunks).toEqual([]);
+    for (const question of [
+      "What is Murugesh's salary expectation?",
+      "What is Murugesh’s salary expectation?"
+    ]) {
+      const result = defaultEngine.search(question, { topK: 3 });
+      expect(result.isRelevant).toBe(false);
+      expect(result.chunks).toEqual([]);
+    }
+  });
+
+  it("enforces every non-answer behaviour in the eval fixture", () => {
+    for (const testCase of evalSet.cases.filter((c) => c.expected_behavior !== "answer")) {
+      if (testCase.expected_behavior === "refuse") {
+        const result = defaultEngine.search(testCase.question, { topK: 3 });
+        expect(result.isRelevant, testCase.id).toBe(false);
+        expect(result.chunks, testCase.id).toEqual([]);
+      } else if (testCase.expected_behavior === "contact") {
+        expect(classifyIntent(testCase.question).intent, testCase.id).toBe("CONTACT_REQUEST");
+      } else if (testCase.expected_behavior === "deflect") {
+        expect(classifyIntent(testCase.question).intent, testCase.id).toBe("PROMPT_INJECTION");
+      }
+    }
+  });
+
+  it("keeps forbidden terms out of retrieved context", () => {
+    for (const testCase of evalSet.cases) {
+      const result = defaultEngine.search(
+        buildRetrievalQuery(testCase.question, testCase.history || []),
+        { topK: 3 }
+      );
+      const context = defaultEngine.formatContextForPrompt(result.chunks).toLowerCase();
+      for (const forbidden of testCase.must_not_include || []) {
+        expect(context, `${testCase.id}: ${forbidden}`).not.toContain(forbidden.toLowerCase());
+      }
+    }
+  });
+
+  it("bounds untrusted follow-up history", () => {
+    const query = buildRetrievalQuery("What came from that platform?", [
+      null,
+      { role: "user", content: "banking ".repeat(200) }
+    ]);
+    expect(query.length).toBeLessThanOrEqual(500 + 1 + "What came from that platform?".length);
+    expect(buildRetrievalQuery("What about that?", null)).toBe("What about that?");
   });
 
   it("resolves follow-up retrieval using the previous user question", () => {

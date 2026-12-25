@@ -88,7 +88,12 @@ export async function POST(request) {
     // 2. Body Parsing & Validation
     const body = await request.json().catch(() => ({}));
     const message = typeof body.message === "string" ? body.message.trim() : "";
-    const history = Array.isArray(body.history) ? body.history : [];
+    // Normalize untrusted history once: keep only the last 8 valid turns and
+    // cap each item so malformed or oversized history cannot reach retrieval
+    // or the model request.
+    const history = (Array.isArray(body.history) ? body.history.slice(-8) : [])
+      .filter((h) => (h?.role === "user" || h?.role === "assistant") && typeof h.content === "string")
+      .map((h) => ({ role: h.role, content: h.content.slice(0, 1000) }));
 
     if (!message) {
       return new Response(
@@ -218,10 +223,7 @@ export async function POST(request) {
       try {
         const deepseekMessages = [
           { role: "system", content: systemPrompt },
-          ...history
-            .filter((h) => (h.role === "user" || h.role === "assistant") && typeof h.content === "string")
-            .slice(-4) // keep last 2 conversation turns for token budget
-            .map((h) => ({ role: h.role, content: h.content.slice(0, 1000) })),
+          ...history.slice(-4), // keep last 2 conversation turns for token budget
           { role: "user", content: message }
         ];
 
