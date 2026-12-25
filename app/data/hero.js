@@ -45,7 +45,17 @@ export const heroLede =
 export const heroMeta =
   "React, TypeScript, AWS, AI Architecture · Open to senior and lead roles";
 
-/** The single call to action. There used to be two (See my work, Download CV),
- *  and the CV then moved to the footer. It is out of the footer for now while
- *  the PDF is regenerated, so this is the only call to action on the page. */
+/** The primary call to action. There used to be two (See my work, Download
+ *  CV), and the CV then moved to the footer. It is out of the footer for now
+ *  while the PDF is regenerated, so the work remains the primary action and
+ *  the profile links below are deliberately secondary. */
 export const heroCta = { label: "See the work →", href: "#work" };
+
+/**
+ * Profile actions shown beside the primary CTA. Labels only: the URLs stay in
+ * `site.js`, so the hero, navigation, and footer cannot drift onto different
+ * LinkedIn or GitHub accounts. Email and CV actions are intentionally absent
+ * until the privacy and PDF-accuracy constraints documented in `site.js` are
+ * resolved.
+ */
+export const heroProfileLinkLabels = ["LinkedIn", "GitHub"];

@@ -442,12 +442,45 @@ section:focus {
   margin-bottom: 40px;
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 28px;
+  row-gap: 12px;
+}
+
 .hero-cta {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: var(--step-meta);
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.hero-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  row-gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--step-meta);
+}
+
+.hero-profile-links a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+}
+
+.hero-profile-links a:hover,
+.hero-profile-links a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: currentColor;
 }
 
 /* ─── Work: case study ─── */
