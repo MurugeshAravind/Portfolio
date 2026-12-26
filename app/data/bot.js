@@ -20,7 +20,7 @@ export const botConfig = {
     },
     {
       label: "Red Hat Angular→React",
-      prompt: "How did he execute the Angular-to-React migration for 50,000 users without rollbacks?"
+      prompt: "What did he contribute to the Angular-to-React migration for 50,000 users?"
     },
     {
       label: "AI & Multi-Agent Work",
@@ -28,11 +28,11 @@ export const botConfig = {
     },
     {
       label: "Performance & Testing",
-      prompt: "What are his verified performance metrics and testing coverage benchmarks?"
+      prompt: "What are his verified performance metrics and test coverage results?"
     },
     {
       label: "Hiring & Availability",
-      prompt: "How can I schedule an interview with Murugesh for a Senior / Lead Frontend role?"
+      prompt: "How can I schedule an interview with Murugesh for a Software Engineer or Frontend Developer role?"
     }
   ],
   labels: {

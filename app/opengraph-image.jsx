@@ -54,8 +54,8 @@ export default function OgImage() {
             marginTop: 16,
           }}
         >
-          Senior Frontend Engineer, {metrics.yearsExperience.text} in banking
-          and AI
+          Software Engineer, {metrics.yearsExperience.text} in banking and
+          frontend delivery
         </p>
       </div>
     ),

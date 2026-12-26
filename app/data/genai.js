@@ -47,6 +47,6 @@ export const genaiWork = [
   },
   {
     title: "AI-assisted delivery",
-    body: "Brought Cursor and GitHub Copilot into the team's delivery workflow, improving sprint velocity and review turnaround, and set the review standards that came with them.",
+    body: "Claude Code is part of my individual delivery workflow. I use it to explore code and draft changes, then verify the result against tests and the security requirements of the banking platform before accepting it.",
   },
 ];

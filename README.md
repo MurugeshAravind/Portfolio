@@ -1,6 +1,6 @@
 # Murugesh Aravind — Portfolio
 
-Senior Frontend Engineer with 8+ years of experience building banking platforms and React architectures.
+Software Engineer with 8+ years of experience building banking platforms and React frontends.
 
 ## Tech Stack
 

@@ -29,13 +29,13 @@ export const awards = [
     issuer: "Cognizant",
     year: "2025",
     context:
-      "Delivery quality on the Open Account Online banking platform, for the PII masking and RBAC work that became the internal security reference.",
+      "Delivery quality on the Open Account Online banking platform, for individual PII masking and RBAC implementation work.",
   },
   {
     name: "Insta Award",
     issuer: "Infosys",
     year: "2021",
     context:
-      "Leading the Angular-to-React migration of the Red Hat Process Automation Manager platform through to zero production rollbacks.",
+      "Contributing to the Angular-to-React migration of the Red Hat Process Automation Manager platform.",
   },
 ];

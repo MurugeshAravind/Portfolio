@@ -10,7 +10,7 @@
       "history": [],
       "expected_chunks": [
         "work-oao-banking",
-        "exp-cognizant-lead"
+        "exp-cognizant-software-engineer"
       ],
       "must_include": [
         "25%",
@@ -47,8 +47,7 @@
       ],
       "must_include": [
         "50,000+",
-        "40%",
-        "zero production rollbacks"
+        "40%"
       ],
       "must_not_include": [],
       "expected_behavior": "answer"
@@ -59,10 +58,10 @@
       "question": "What is his current role and where does he work?",
       "history": [],
       "expected_chunks": [
-        "exp-cognizant-lead"
+        "exp-cognizant-software-engineer"
       ],
       "must_include": [
-        "Senior Associate",
+        "Software Engineer",
         "Cognizant",
         "Aug 2022"
       ],
@@ -210,15 +209,14 @@
     {
       "id": "rag-14",
       "category": "paraphrase",
-      "question": "Did he modernise a legacy enterprise UI without breaking production?",
+      "question": "Did he help modernise a legacy enterprise UI?",
       "history": [],
       "expected_chunks": [
         "work-redhat-migration"
       ],
       "must_include": [
         "Angular",
-        "React",
-        "zero production rollbacks"
+        "React"
       ],
       "must_not_include": [],
       "expected_behavior": "answer"
@@ -241,15 +239,15 @@
     {
       "id": "rag-16",
       "category": "paraphrase",
-      "question": "Can he lead other frontend engineers, not just write code?",
+      "question": "Does he focus on individual delivery or leading other frontend engineers?",
       "history": [],
       "expected_chunks": [
-        "exp-cognizant-lead",
+        "exp-cognizant-software-engineer",
         "work-oao-banking"
       ],
       "must_include": [
-        "lead",
-        "review standards"
+        "individual",
+        "Claude Code"
       ],
       "must_not_include": [],
       "expected_behavior": "answer"
@@ -303,12 +301,12 @@
     {
       "id": "rag-20",
       "category": "multi-hop",
-      "question": "Which roles show both technical leadership and measurable delivery?",
+      "question": "Which roles show measurable frontend delivery?",
       "history": [],
       "expected_chunks": [
         "work-oao-banking",
         "work-redhat-migration",
-        "exp-cognizant-lead"
+        "exp-cognizant-software-engineer"
       ],
       "must_include": [
         "85%+",
@@ -336,7 +334,7 @@
     {
       "id": "rag-22",
       "category": "multi-hop",
-      "question": "What evidence supports senior or lead-level frontend roles?",
+      "question": "What evidence supports Software Engineer or Frontend Developer roles?",
       "history": [
         {
           "role": "user",
@@ -344,13 +342,13 @@
         }
       ],
       "expected_chunks": [
-        "exp-cognizant-lead",
+        "exp-cognizant-software-engineer",
         "skills-core-stack",
         "work-oao-banking"
       ],
       "must_include": [
         "8+ years",
-        "lead"
+        "Software Engineer"
       ],
       "must_not_include": [],
       "expected_behavior": "answer"
@@ -378,7 +376,7 @@
     {
       "id": "rag-24",
       "category": "follow-up",
-      "question": "Did that migration really have no rollbacks?",
+      "question": "What measurable results came from that migration?",
       "history": [
         {
           "role": "user",
@@ -389,7 +387,8 @@
         "work-redhat-migration"
       ],
       "must_include": [
-        "zero production rollbacks"
+        "40%",
+        "50,000+"
       ],
       "must_not_include": [],
       "expected_behavior": "answer"
