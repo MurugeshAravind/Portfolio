@@ -95,7 +95,7 @@ describe("Production Chat Route - /api/chat", () => {
         "x-forwarded-for": "192.168.1.2"
       },
       body: JSON.stringify({
-        message: "How can I contact Murugesh for a Tech Lead job interview?"
+        message: "How can I contact Murugesh for a Frontend Developer job interview?"
       })
     });
 

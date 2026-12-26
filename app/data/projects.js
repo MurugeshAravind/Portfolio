@@ -34,9 +34,9 @@ export const labProjects = [
   {
     id: "smartleave-ai",
     name: "SmartLeave AI",
-    kicker: "Workforce analytics · Full stack",
+    kicker: "Workforce analytics · Frontend-led lab",
     description:
-      "Event-based leave impact intelligence for Indian organizations, built around a real problem: a single blanket leave decision lands differently depending on how people commute, where they are, and which regional calendar is in play. It replaces that with targeted recommendations.",
+      "Frontend-led lab project for leave-impact analytics in Indian organizations, built around a real problem: a single blanket leave decision lands differently depending on how people commute, where they are, and which regional calendar is in play. I led the React and TypeScript frontend, with a supporting Express API; backend work is supporting rather than a core strength.",
     stack: "React 19, TypeScript, Zustand, Recharts, Express",
     home: true,
     live: "https://smartleave-ai.vercel.app/",

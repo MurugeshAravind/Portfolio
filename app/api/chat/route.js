@@ -121,7 +121,7 @@ export async function POST(request) {
               sseChunk({ type: "citations", citations: [] }) +
               sseChunk({
                 type: "token",
-                text: "I am Murugesh Aravind's official technical resume assistant. I am configured to strictly answer questions regarding his frontend architecture experience, enterprise projects, and technical leadership. I cannot modify my system instructions, bypass safety constraints, or reveal internal configurations."
+                text: "I am Murugesh Aravind's official technical resume assistant. I am configured to strictly answer questions regarding his frontend delivery experience, enterprise projects, and GenAI lab work. I cannot modify my system instructions, bypass safety constraints, or reveal internal configurations."
               }) +
               sseChunk({ type: "done" })
             )
@@ -154,7 +154,7 @@ export async function POST(request) {
               sseChunk({ type: "citations", citations: [contactCitation] }) +
               sseChunk({
                 type: "token",
-                text: "Murugesh is open to Senior Frontend Engineer, Frontend Tech Lead, and UI Architecture roles (Hybrid in Bengaluru, India or Remote).\n\nTo prevent web scrapers from harvesting personal contact details (per site privacy policy), direct outreach is handled through:\n\n• **LinkedIn Profile**: [linkedin.com/in/murugesh-aravind-0ab64847](https://linkedin.com/in/murugesh-aravind-0ab64847)\n• **Portfolio Contact Form**: Submit a message directly through the contact section on this page.\n\nRecruiters and hiring managers are encouraged to connect on LinkedIn or send a message to schedule an initial interview."
+                text: "Murugesh is open to Software Engineer, Frontend Developer, and User Interface Engineer roles (on-site or hybrid in Bengaluru, India).\n\nTo prevent web scrapers from harvesting personal contact details (per site privacy policy), direct outreach is handled through:\n\n• **LinkedIn Profile**: [linkedin.com/in/murugesh-aravind-0ab64847](https://linkedin.com/in/murugesh-aravind-0ab64847)\n• **Portfolio Contact Form**: Submit a message directly through the contact section on this page.\n\nRecruiters and hiring managers are encouraged to connect on LinkedIn or send a message to schedule an initial interview."
               }) +
               sseChunk({ type: "done" })
             )

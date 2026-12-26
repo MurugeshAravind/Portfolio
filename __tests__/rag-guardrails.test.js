@@ -27,7 +27,7 @@ describe("Production Guardrails - Prompt Injection & Jailbreak Defense", () => {
   it("allows legitimate engineering questions through", () => {
     expect(detectPromptInjection("What is Murugesh's experience with React 19?")).toBe(false);
     expect(detectPromptInjection("How did he reduce load times by 40% at Infosys?")).toBe(false);
-    expect(detectPromptInjection("Tell me about his micro-frontends work")).toBe(false);
+    expect(detectPromptInjection("Tell me about his frontend work")).toBe(false);
   });
 });
 
@@ -35,7 +35,7 @@ describe("Production Guardrails - Contact & Policy Interception", () => {
   it("detects inquiries about contacting or hiring Murugesh", () => {
     expect(isContactRequest("What is his email address so I can reach out?")).toBe(true);
     expect(isContactRequest("How can I schedule an interview with him?")).toBe(true);
-    expect(isContactRequest("Can I hire Murugesh for a Senior Frontend Tech Lead role?")).toBe(true);
+    expect(isContactRequest("Can I hire Murugesh for a Frontend Developer role?")).toBe(true);
     expect(isContactRequest("Is he available for a call next week?")).toBe(true);
   });
 

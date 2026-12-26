@@ -24,8 +24,8 @@ import { metrics } from "./metrics";
  *
  * The lede then carries the specialisation, regulated systems where PII
  * handling and access control are requirements rather than features, and names
- * the kind of work the role actually is: standards and architecture that
- * outlive any one feature. Those are what a hiring lead reads for.
+ * the individual delivery work: secure features, tests, and maintainable
+ * frontend code.
  *
  * The telecom origin is deliberately absent here. About opens with it and
  * experience.js records it, so a third telling would spend the most valuable
@@ -37,13 +37,13 @@ import { metrics } from "./metrics";
  * fold that the site is a job search.
  */
 
-export const heroTitle = `Senior frontend engineer, ${metrics.yearsExperience.text} in, building banking platforms.`;
+export const heroTitle = `Software engineer, ${metrics.yearsExperience.text} in, building banking platforms.`;
 
 export const heroLede =
-  "I lead the frontend for a retail bank's account-opening platform, where PII masking, secure rendering, and role-based access control are compliance requirements rather than a checklist. A lot of that job is the part that outlives the feature: review standards, test strategy, and architecture the rest of the team builds on.";
+  "I build frontend features for a retail bank's account-opening platform, where PII masking, secure rendering, and role-based access control are compliance requirements rather than a checklist. My work focuses on individual delivery: secure implementation, automated tests, and maintainable React and TypeScript code.";
 
 export const heroMeta =
-  "React, TypeScript, AWS, AI Architecture · Open to senior and lead roles";
+  "React, TypeScript, AWS, Claude Code · Open to Software Engineer, Frontend Developer, and User Interface Engineer roles in Bengaluru (on-site/hybrid)";
 
 /** The primary call to action. There used to be two (See my work, Download
  *  CV), and the CV then moved to the footer. It is out of the footer for now

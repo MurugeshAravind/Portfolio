@@ -47,8 +47,8 @@ describe("Production RAG - Vector Math & Dense Similarity", () => {
   });
 
   it("produces deterministic L2 normalized embeddings", () => {
-    const emb1 = embedText("Frontend Tech Lead at Cognizant", 256);
-    const emb2 = embedText("Frontend Tech Lead at Cognizant", 256);
+    const emb1 = embedText("Software Engineer at Cognizant", 256);
+    const emb2 = embedText("Software Engineer at Cognizant", 256);
     expect(emb1).toEqual(emb2);
 
     // Vector length should be unit normalized (approx 1.0)
